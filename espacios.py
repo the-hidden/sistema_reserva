@@ -1,5 +1,7 @@
-from database import obtener_conexion
 import sqlite3
+
+from database import obtener_conexion
+
 
 ESTADOS_VALIDOS = {
     "DISPONIBLE",
@@ -128,8 +130,7 @@ def obtener_tipos_de_espacio():
 
     return tipos
 
-# Nuevo codigo: Insercion de un nuevo espacio
-# en la base de datos.
+
 def registrar_espacio(codigo, nombre, tipo, capacidad, ubicacion):
     conexion = obtener_conexion()
     cursor = conexion.cursor()
@@ -143,7 +144,7 @@ def registrar_espacio(codigo, nombre, tipo, capacidad, ubicacion):
         ))
         conexion.commit()
         return True
-    except sqlite3.InterruptedError:
+    except sqlite3.IntegrityError:
         return False
     finally:
         conexion.close()
@@ -161,3 +162,20 @@ def actualizar_espacio(codigo, nombre, tipo, capacidad, ubicacion):
     conexion.close()
 
     return actualizado
+
+def eliminar_espacio(codigo):
+    conexion = obtener_conexion()
+    cursor = conexion.cursor()
+
+    cursor.execute("""
+        DELETE FROM espacios
+        WHERE UPPER(codigo) = UPPER(?)
+    """, (codigo,))
+
+    conexion.commit()
+
+    eliminado = cursor.rowcount > 0
+
+    conexion.close()
+
+    return eliminado
