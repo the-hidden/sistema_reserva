@@ -274,7 +274,7 @@ def actualizar_datos_espacio():
         return
 
     if ubicacion == "":
-        ubicacion_actual = ubicacion_actual
+        ubicacion = ubicacion_actual
 
     actualizado = actualizar_espacio(espacio["codigo"], nombre, tipo, capacidad, ubicacion)
 
